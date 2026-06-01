@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container{
+        background-color: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 400px;
+    }
+
+    h1{
+        color: #333;
+    }
+
+    input{
+        padding: 10px;
+        width: 80%;
+        border: 2px solid #000000;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    button{
+        padding: 10px 20px;
+        background-color: #4facfe;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover{
+        background-color: #007bff;
+    }
+
+    #resposta{
+        margin-top: 20px;
+        text-align: center;
+        font-weight: bold;
+        line-height: 1.6;
+    }
+</style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back end</title>
+    <script>
+        function pesquisarCep(){
+            const cep = document.getElementById("cep").value
+            const validacep = /^[0-9]{8}$/
+            if(validacep. test(cep)){
+                 const link = "https://viacep.com.br/ws/" + cep + "/json/?callback=preecherEndereco"
+                 var script = document.createElement("script")
+                 script.src =link
+                document.body.appendChild(script)
+        }else {
+           const resposta = document.getElementById("resposta")
+resposta.textContent = "O CEP digitado está fora do padrão aceito."
+resposta.style.color = "red"
+        }
+   
+        }
+
+       function preecherEndereco(conteudo){
+            const resposta = document.getElementById("resposta")
+            
+            if ("erro" in conteudo){
+                resposta.textContent = "CEP não encontrado! Verifique se o CEP digitado está correto."
+                resposta.style.color = "red"
+            } else {
+                // Se o CEP for encontrado, exibir as informações
+                resposta.style.color = "green"
+                resposta.innerHTML = `
+                    <strong>Endereço encontrado:</strong><br>
+                    Logradouro: ${conteudo.logradouro || "Não informado"}<br>
+                    Bairro: ${conteudo.bairro || "Não informado"}<br>
+                    Cidade: ${conteudo.localidade || "Não informado"}<br>
+                    Estado: ${conteudo.uf || "Não informado"}<br>
+                    CEP: ${conteudo.cep || "Não informado"}
+                `
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Pesquisa de CEP</h1>
+
+        <label>CEP:</label><br><br>
+
+        <input type="text" id="cep" placeholder="Digite apenas números"><br>
+
+        <button onclick="pesquisarCep()">Enviar</button>
+
+        <p id="resposta"></p>
+    </div>
+</body>
+</html>
